@@ -155,7 +155,20 @@ export const App = () => {
 
   const onLogin = () => {
     const found = users.find((u) => u.email === email && u.password === password);
-    if (found) setCurrentUserId(found.id);
+    if (found) {
+      setCurrentUserId(found.id);
+      return;
+    }
+
+    const testUser: User = {
+      id: uid(),
+      name: name.trim() || 'Piloto Teste',
+      email: email.trim() || `teste+${Date.now()}@appracha.local`,
+      password: password || 'teste'
+    };
+
+    setUsers((prev) => [...prev, testUser]);
+    setCurrentUserId(testUser.id);
   };
 
   if (!currentUser) {
